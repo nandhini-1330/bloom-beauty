@@ -1,0 +1,66 @@
+<!-- checkout.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Bloom & Beauty</title>
+<style>
+body { font-family: 'Poppins', sans-serif; background: #fffafc; color: #333; text-align: center; padding: 30px; }
+.container { max-width: 500px; margin: auto; background: #fff; border-radius: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 20px; }
+h2 { color: #e75480; margin-bottom: 20px; }
+input, textarea, select { width: 90%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+button { background-color: #e75480; color: #fff; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-size: 16px; margin-top: 15px; }
+button:hover { background-color: #d6456e; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Checkout</h2>
+  <p id="productInfo"></p>
+  <form id="checkoutForm">
+    <input type="text" id="name" placeholder="Full Name" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="tel" id="mobile" placeholder="Mobile Number" required><br>
+    <textarea id="address" placeholder="Address" rows="3" required></textarea><br>
+    <label for="quantity">Quantity:</label><br>
+    <input type="number" id="quantity" min="1" value="1" required><br>
+    <button type="submit">Place Order</button>
+  </form>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+
+const products = [
+  {id:1, name:'Roses Bouquet', price:'$26.99'},
+  {id:2, name:'Tulip Mix', price:'$19.99'},
+  {id:3, name:'Sunflower Bundle', price:'$21.24'},
+  {id:4, name:'Orchid Delight', price:'$33.24'}
+];
+
+const p = products.find(x => x.id == id);
+
+if(p){
+  document.getElementById('productInfo').textContent = `You are purchasing: ${p.name} - ${p.price}`;
+}
+
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = encodeURIComponent(document.getElementById('name').value);
+  const email = encodeURIComponent(document.getElementById('email').value);
+  const mobile = encodeURIComponent(document.getElementById('mobile').value);
+  const address = encodeURIComponent(document.getElementById('address').value);
+  const quantity = encodeURIComponent(document.getElementById('quantity').value);
+  
+  if(p){
+    // Redirect to purchase.html with query parameters including quantity
+    window.location.href = `purchase.html?name=${name}&email=${email}&mobile=${mobile}&address=${address}&product=${encodeURIComponent(p.name)}&price=${encodeURIComponent(p.price)}&quantity=${quantity}`;
+  }
+});
+</script>
+
+</body>
+</html>

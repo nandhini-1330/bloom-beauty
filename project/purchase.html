@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You - Bloom & Beauty</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff url("https://www.transparenttextures.com/patterns/flowers.png") repeat;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  min-height: 100vh;
+}
+
+header {
+  background: #fff;
+  padding: 15px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+}
+
+h1 {
+  color: #e75480;
+}
+
+.thankyou-section {
+  margin: 60px auto;
+  max-width: 700px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  padding: 40px;
+}
+
+.thankyou-section h2 {
+  color: #e75480;
+  margin-bottom: 20px;
+}
+
+/* ⭐ Rating style */
+.rating {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.rating span {
+  font-size: 36px;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+  color: #fff;              /* 🤍 initially white */
+  -webkit-text-stroke: 1px #999; /* outline for visibility */
+}
+
+.rating span:hover {
+  transform: scale(1.2);
+  color: gold;
+}
+
+/* ✅ Selected stars stay gold */
+.rating span.selected {
+  color: gold;
+  -webkit-text-stroke: 0px;
+}
+
+/* Feedback box and buttons */
+textarea {
+  width: 80%;
+  height: 100px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  resize: none;
+  font-size: 16px;
+}
+
+button {
+  margin-top: 15px;
+  background: linear-gradient(to right, #e75480, #d63384);
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Product suggestion grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.product-card h4 {
+  color: #e75480;
+  margin: 10px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌸 Bloom & Beauty</h1>
+</header>
+
+<section class="thankyou-section">
+  <h2>Thank You for Your Purchase!</h2>
+  <p>We appreciate your order. Please take a moment to rate your experience 🌼</p>
+
+  <div class="rating" id="stars">
+    <span>⭐</span>
+    <span>⭐</span>
+    <span>⭐</span>
+    <span>⭐</span>
+    <span>⭐</span>
+  </div>
+
+  <textarea id="feedback" placeholder="Leave your feedback..."></textarea><br>
+  <button onclick="submitFeedback()">Submit Feedback</button>
+</section>
+
+<h2 style="color:#e75480;">Buy Something Else 🌷</h2>
+<div class="products-grid" id="moreProducts"></div>
+
+<script>
+// ✅ Product suggestions
+const products = [
+  {id:1, name:'Roses Bouquet', price:26.99, img:'https://cakebee.in/cdn/shop/files/Sizew600xh600pixel-04.jpg?v=1707372025'},
+  {id:2, name:'Tulip Mix', price:19.99, img:'https://www.royal-flowers.dp.ua/image/cache/catalog/tulips/mix%20101%20-720x720.jpg'},
+  {id:3, name:'Sunflower Bundle', price:21.24, img:'https://images.unsplash.com/photo-1543409777-30250849aa3e'},
+  {id:4, name:'Orchid Delight', price:33.24, img:'https://thumbs.dreamstime.com/b/orchid-flowers-blue-vanda-floral-background-blooming-orchids-168914767.jpg'}
+];
+
+// ✅ Render other products
+function renderMoreProducts(){
+  const container = document.getElementById('moreProducts');
+  products.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='product-card';
+    div.innerHTML=`
+      <img src="${p.img}" alt="${p.name}">
+      <h4>${p.name}</h4>
+      <p>$${p.price.toFixed(2)}</p>
+      <button onclick="buyAgain(${p.id})">Buy Again</button>`;
+    container.appendChild(div);
+  });
+}
+
+// ✅ Click star to make it yellow
+document.querySelectorAll('#stars span').forEach((star, index) => {
+  star.addEventListener('click', () => {
+    document.querySelectorAll('#stars span').forEach((s, i) => {
+      s.classList.toggle('selected', i <= index);
+    });
+  });
+});
+
+// ✅ Buy again → back to main shop
+function buyAgain(){
+  window.location.href = 'index.html';
+}
+
+// ✅ Submit feedback
+function submitFeedback(){
+  const stars = document.querySelectorAll('#stars span.selected').length;
+  const feedback = document.getElementById('feedback').value.trim();
+  if(stars === 0){
+    alert("Please select a rating before submitting ⭐");
+    return;
+  }
+  alert(`⭐ Rating: ${stars}\n💬 Feedback: ${feedback || "No feedback"}\n\nThank you!`);
+  window.location.href = "index..html";
+}
+const urlParams = new URLSearchParams(window.location.search);
+const customerName = urlParams.get('name');
+const productName = urlParams.get('product');
+const productPrice = urlParams.get('price');
+const quantity = urlParams.get('quantity');
+
+if(customerName && productName){
+  const thankYouSection = document.querySelector('.thankyou-section');
+  const info = document.createElement('p');
+  info.innerHTML = `<strong>${customerName}</strong>, your order for <strong>${productName} (Quantity: ${quantity}) - ${productPrice}</strong> has been placed successfully! 🌸`;
+  thankYouSection.insertBefore(info, thankYouSection.children[1]);
+}
+
+
+renderMoreProducts();
+</script>
+
+</body>
+</html>

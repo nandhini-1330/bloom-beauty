@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Signup</title>
+<style>
+body { 
+    font-family: Arial, sans-serif; 
+    margin: 0;
+    height: 100vh;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    position: relative;
+    background: url('https://t4.ftcdn.net/jpg/04/20/62/67/360_F_420626747_Bqp7FOBWwerrHzlOefkjerIgvGAOJU8L.jpg') no-repeat center center fixed;
+    background-size: cover; 
+}
+
+/* Blur overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: inherit; 
+    filter: blur(4px) brightness(70%);
+    z-index: -1;
+}
+
+.container { 
+    background: rgba(255, 255, 255, 0.95); 
+    padding: 30px 40px; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 25px rgba(231, 84, 128, 0.3); 
+    width: 370px; 
+    text-align: center;
+    z-index: 1;
+}
+h2 { 
+    margin-bottom: 25px; 
+    color: #e75480; 
+    font-weight: bold;
+}
+input { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 8px 0 18px; 
+    border: 1px solid #e75480; 
+    border-radius: 8px; 
+    outline: none;
+    font-size: 16px;
+}
+input:focus {
+    border-color: #d63384;
+    box-shadow: 0 0 5px rgba(231, 84, 128, 0.4);
+}
+button { 
+    width: 100%; 
+    padding: 12px; 
+    background: linear-gradient(to right, #e75480, #d63384); 
+    color: white; 
+    border: none; 
+    border-radius: 25px; 
+    cursor: pointer; 
+    font-size: 16px; 
+    font-weight: bold;
+    transition: 0.3s;
+}
+button:hover { 
+    background: linear-gradient(to right, #d63384, #e75480); 
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(231, 84, 128, 0.4);
+}
+.toggle-link { 
+    text-align: center; 
+    display: block; 
+    margin-top: 15px; 
+    cursor: pointer; 
+    color: #e75480; 
+    font-weight: 600;
+}
+
+/* Google Button */
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #555;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    padding: 10px 0;
+    margin-bottom: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.google-btn:hover {
+    background: #f5f5f5;
+}
+.google-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="login-form">
+    <h2>Login</h2>
+
+    <!-- Google Login -->
+    <button onclick="googleLogin()" class="google-btn">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJg75LWB1zIJt1VTZO7O68yKciaDSkk3KMdw&s" 
+             alt="Google" class="google-icon"> Continue with Google
+    </button>
+
+    <input type="text" id="login-username" placeholder="Username">
+    <input type="password" id="login-password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <span class="toggle-link" onclick="showSignup()">Don't have an account? Signup</span>
+</div>
+
+<div class="container" id="signup-form" style="display:none;">
+    <h2>Signup</h2>
+
+    <!-- Google Signup -->
+    <button onclick="googleSignup()" class="google-btn">
+        <img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.pngegg.com%2Fen%2Fpng-byvkm&psig=AOvVaw0hXw7cLDjlYwNDMEj0gf2r&ust=1759906072684000&source=images&cd=vfe&opi=89978449&ved=0CBIQjRxqFwoTCKD_7pO_kZADFQAAAAAdAAAAABAK" 
+             alt="Google" class="google-icon"> Signup with Google
+    </button>
+
+    <input type="text" id="signup-username" placeholder="Username">
+    <input type="email" id="signup-email" placeholder="Email">
+    <input type="password" id="signup-password" placeholder="Password">
+    <button onclick="signup()">Signup</button>
+    <span class="toggle-link" onclick="showLogin()">Already have an account? Login</span>
+</div>
+
+<script>
+function showSignup() {
+    document.getElementById('login-form').style.display='none';
+    document.getElementById('signup-form').style.display='block';
+}
+function showLogin() {
+    document.getElementById('signup-form').style.display='none';
+    document.getElementById('login-form').style.display='block';
+}
+
+function signup(){
+    const username = document.getElementById('signup-username').value;
+    const email = document.getElementById('signup-email').value;
+    const password = document.getElementById('signup-password').value;
+    if(username && email && password){
+        alert('Signup successful! You can now login.');
+        showLogin();
+    } else {
+        alert('Please fill all fields.');
+    }
+}
+
+function login(){
+    const username = document.getElementById('login-username').value;
+    const password = document.getElementById('login-password').value;
+    if(username && password){
+        // Redirect to main page after login
+        window.location.href = 'index.html';
+    } else {
+        alert('Please enter username and password.');
+    }
+}
+
+function googleLogin() {
+      window.location.href = 'index.html';
+}
+
+function googleSignup() {
+     window.location.href = 'index.html';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details - Bloom & Beauty</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fffafc;
+  color: #333;
+  text-align: center;
+  padding: 30px;
+}
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+img {
+  width: 100%;
+  border-radius: 15px;
+}
+h2 {
+  color: #e75480;
+  margin-top: 20px;
+}
+.price {
+  font-size: 20px;
+  color: #444;
+  margin: 10px 0;
+}
+.button-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+button {
+  background-color: #e75480;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+button:hover {
+  background-color: #d6456e;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <img id="productImage" src="" alt="Product">
+  <h2 id="productName"></h2>
+  <p class="price" id="productPrice"></p>
+  <p id="productDesc"></p>
+  
+  <div class="button-container">
+    <button onclick="window.history.back()">← Back</button>
+    <button onclick="purchaseProduct()">Purchase</button>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get('id');
+
+const products = [
+  {id:1, name:'Roses Bouquet', price:'$26.99', image:'https://cakebee.in/cdn/shop/files/Sizew600xh600pixel-04.jpg?v=1707372025', desc:'Elegant red roses perfect for expressing love.'},
+  {id:2, name:'Tulip Mix', price:'$19.99', image:'https://www.royal-flowers.dp.ua/image/cache/catalog/tulips/mix%20101%20-720x720.jpg', desc:'A colorful arrangement of fresh tulips.'},
+  {id:3, name:'Sunflower Bundle', price:'$21.24', image:'https://images.unsplash.com/photo-1543409777-30250849aa3e', desc:'Bright and cheerful sunflowers to light up your day.'},
+  {id:4, name:'Orchid Delight', price:'$33.24', image:'https://thumbs.dreamstime.com/b/orchid-flowers-blue-vanda-floral-background-blooming-orchids-168914767.jpg', desc:'Graceful orchids that bring exotic beauty to any space.'}
+];
+
+const p = products.find(x => x.id == id);
+
+if (p) {
+  document.getElementById('productImage').src = p.image;
+  document.getElementById('productName').textContent = p.name;
+  document.getElementById('productPrice').textContent = p.price;
+  document.getElementById('productDesc').textContent = p.desc;
+} else {
+  document.querySelector('.container').innerHTML = '<h2>Product Not Found</h2>';
+}
+
+function purchaseProduct() {
+  if(p){
+    // Redirect to checkout page with product ID
+    window.location.href = `checkout.html?id=${p.id}`;
+  }
+}
+</script>
+
+</body>
+</html>

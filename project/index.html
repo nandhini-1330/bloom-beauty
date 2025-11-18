@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Beauty Flower Shop</title>
+<style>
+/* Basic styles */
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#fff; color:#333; min-height:100vh; line-height:1.6; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; border:none; }
+
+/* Header */
+header { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.1); position:sticky; top:0; z-index:50; }
+header .container { max-width:1200px; margin:auto; padding:10px 20px; display:flex; justify-content:space-between; align-items:center; }
+header h1 { font-size:24px; color:#e75480; cursor:pointer; font-weight:bold; }
+header nav { display:flex; align-items:center; flex-wrap:wrap; }
+header nav button { background:none; margin-left:20px; font-weight:600; color:#555; padding:8px 12px; border-radius:5px; transition:0.3s; }
+header nav button:hover, header nav button.active { color:#e75480; background:rgba(231,84,128,0.1); }
+#cartBtn { background:#e75480; color:#fff; padding:8px 15px; border-radius:5px; margin-left:10px; }
+
+/* Hero */
+.hero { 
+  background: linear-gradient(rgba(255,230,240,0.7), rgba(243,230,255,0.7)), 
+              url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+  height:400px; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  text-align:center; 
+  position:relative; 
+  overflow:hidden; 
+}
+.hero h2 { font-size:36px; color:#9b2c6d; margin-bottom:10px; position:relative; z-index:1; }
+.hero p { color:#9b2c6d; margin-bottom:20px; position:relative; z-index:1; font-size:18px; }
+.hero button { background:linear-gradient(to right,#e75480,#d63384); color:#fff; padding:12px 24px; border-radius:25px; font-weight:bold; box-shadow:0 4px 10px rgba(231,84,128,0.3); transition:0.3s; position:relative; z-index:1; }
+.hero button:hover { transform:translateY(-2px); box-shadow:0 6px 15px rgba(231,84,128,0.4); }
+
+/* Background pattern */
+body { 
+  background: #fff url("https://www.transparenttextures.com/patterns/flowers.png") repeat; 
+  color:#333; 
+  min-height:100vh; 
+  line-height:1.6;
+}
+
+/* Sections */
+section { padding:60px 20px; max-width:1200px; margin:auto; }
+.page { display:none; }
+.page.active { display:block; }
+.section-title { font-size:32px; color:#e75480; text-align:center; margin-bottom:40px; font-weight:bold; }
+
+/* Products */
+.products-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; }
+.product-card { background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 5px 20px rgba(0,0,0,0.1); transition:0.3s; border:1px solid rgba(231,84,128,0.1); position:relative; }
+.product-card:hover { transform:translateY(-10px); box-shadow:0 15px 30px rgba(0,0,0,0.15); }
+.product-card img { width:100%; height:auto; max-height:220px; object-fit:contain; background:#f5f5f5; }
+.product-card .content { padding:20px; }
+.product-card h3 { font-size:20px; margin-bottom:10px; color:#333; }
+.product-card p { font-size:14px; margin-bottom:15px; color:#666; }
+.product-card .price { font-weight:bold; color:#e75480; font-size:18px; margin-bottom:15px; }
+.product-card .actions { display:flex; gap:10px; }
+.product-card button { flex:1; padding:10px; border-radius:8px; font-weight:600; transition:0.3s; }
+.product-card button:first-child { background:rgba(231,84,128,0.1); color:#e75480; border:1px solid #e75480; }
+.product-card button:first-child:hover { background:#e75480; color:#fff; }
+.product-card button:last-child { background:linear-gradient(to right,#e75480,#d63384); color:#fff; }
+
+/* Discount badge */
+.discount-badge {
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:red;
+  color:white;
+  font-size:14px;
+  font-weight:bold;
+  padding:5px 8px;
+  border-radius:8px;
+}
+
+/* About */
+.about { background:linear-gradient(to bottom,#fdf0f5,#f0f8ff); text-align:center; padding:60px 20px; }
+.about-content { max-width:1000px; margin:auto; }
+.about img { max-width:100%; height:auto; border-radius:15px; margin-bottom:30px; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
+.about-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; margin-top:40px; }
+.about-grid div { background:#fff; padding:20px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); text-align:left; }
+.about-grid h3 { color:#e75480; margin-bottom:10px; font-size:18px; }
+
+/* Contact */
+.contact-info { text-align:center; margin-bottom:40px; }
+.contact-info p { margin-bottom:10px; font-size:16px; color:#555; }
+.contact-form { max-width:600px; margin:auto; background:#fff; padding:30px; border-radius:15px; box-shadow:0 10px 30px rgba(0,0,0,0.1); }
+.form-group { margin-bottom:20px; }
+.form-group label { display:block; margin-bottom:5px; font-weight:600; color:#333; }
+.form-group input, .form-group textarea { width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:16px; transition:0.3s; }
+.form-group input:focus, .form-group textarea:focus { border-color:#e75480; outline:none; box-shadow:0 0 5px rgba(231,84,128,0.3); }
+.form-group textarea { min-height:120px; resize:vertical; }
+
+/* Footer */
+footer { background:linear-gradient(to right,#e75480,#d63384); color:#fff; padding:40px 20px; text-align:center; }
+
+/* Cart Modal */
+#cartModal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:100; }
+.modal-content { background:#fff; padding:30px; border-radius:15px; width:90%; max-width:500px; max-height:80vh; overflow-y:auto; position:relative; box-shadow:0 20px 40px rgba(0,0,0,0.2); }
+.modal-close { position:absolute; top:15px; right:15px; cursor:pointer; font-weight:bold; font-size:24px; color:#999; background:none; border:none; display:flex; align-items:center; justify-content:center; }
+.modal-close:hover { color:#e75480; }
+.cart-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; padding:10px; border-bottom:1px solid #eee; }
+.cart-item span:first-child { flex:1; }
+.cart-item button { background:#e75480; color:#fff; padding:5px 10px; border-radius:5px; font-size:12px; margin-left:10px; }
+.cart-total { font-weight:bold; text-align:right; margin-top:20px; font-size:18px; color:#e75480; }
+
+/* ✅ Updated Responsive Section */
+@media(max-width:768px){
+  header .container { 
+    flex-direction:column; 
+    gap:10px; 
+  }
+/* ✅ ICON-ONLY NAVIGATION FOR SCREENS 0PX TO 540PX */
+@media (max-width: 540px) {
+  /* Make all buttons icon-only */
+  header nav button {
+    font-size: 0;       /* hides plain text */
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    position: relative;
+    overflow: hidden;   /* prevent text overflow */
+  }
+
+  /* Hide any span inside buttons */
+  header nav button span {
+    display: none;
+  }
+
+  /* Add emoji icons for each button */
+  [data-page="home"]::before     { content: "🏠"; }
+  [data-page="products"]::before { content: "💐"; }
+  [data-page="about"]::before    { content: "🌷"; }
+  [data-page="contact"]::before  { content: "📞"; }
+  #cartBtn::before               { content: "🛒"; }
+
+  /* Style icons */
+  header nav button::before {
+    display: inline-block;
+    width: 100%;
+    height: 100%;
+    line-height: 42px;
+    font-size: 22px;
+    color: #e75480;
+    text-align: center;
+  }
+
+  /* Hide cart count */
+  #cartBtn span {
+    display: none;
+  }
+
+  /* Center nav icons */
+  header nav {
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+
+
+  /* Keep nav horizontal with scroll on small screens */
+  header nav { 
+    flex-direction:row; 
+    flex-wrap:nowrap; 
+    gap:8px; 
+    overflow-x:auto; 
+    justify-content:center; 
+    width:100%; 
+  }
+
+  header nav button { 
+    flex:0 0 auto; 
+    text-align:center; 
+    justify-content:center; 
+    white-space:nowrap; 
+    font-size:14px; 
+  }
+
+  header h1 { 
+    font-size:22px; 
+    justify-content:center; 
+  }
+
+  .hero h2 { font-size:26px; }
+  .hero p { font-size:15px; }
+  .products-grid { grid-template-columns:1fr; gap:20px; }
+  .about-grid { grid-template-columns:1fr; }
+  .contact-form { padding:20px; margin:10px; }
+  .modal-content { margin:20px; width:calc(100% - 40px); }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<h1 id="logo">🌸 Bloom & Beauty</h1>
+<nav>
+<button class="nav-btn active" data-page="home">Home</button>
+<button class="nav-btn" data-page="products">Products</button>
+<button class="nav-btn" data-page="about">About</button>
+<button class="nav-btn" data-page="contact">Contact</button>
+<button id="cartBtn"> Cart (<span id="cartCount">0</span>)</button>
+</nav>
+</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div>
+<h2>Bloom & Beauty</h2>
+<p>Bringing nature's elegance to your doorstep</p>
+<button onclick="showPage('products')">Shop Now</button>
+</div>
+</div>
+<section>
+<h2 class="section-title">Featured Arrangements</h2>
+<div class="products-grid" id="featuredProducts"></div>
+</section>
+</section>
+
+<section id="products" class="page">
+<h2 class="section-title">Our Collection</h2>
+<div class="products-grid" id="allProducts"></div>
+</section>
+
+<section id="about" class="page">
+<div class="about">
+<div class="about-content">
+<h2 class="section-title">About Bloom & Beauty</h2>
+<img src="https://i.etsystatic.com/48793331/r/il/5a1cc7/5897219816/il_570xN.5897219816_c9th.jpg" alt="Flower shop interior">
+<p>Founded in 2008, Bloom & Beauty began as a small family-owned flower stand...</p>
+<div class="about-grid">
+<div>
+<h3>Our Mission</h3>
+<p>To create breathtaking floral experiences...</p>
+</div>
+<div>
+<h3>Sustainability</h3>
+<p>We're committed to environmentally responsible practices...</p>
+</div>
+<div>
+<h3>Visit Us</h3>
+<p>123 Flower Lane, Bloomington, FL 12345<br>Mon-Fri: 9am-7pm | Sat: 10am-5pm | Sun: Closed</p>
+</div>
+</div>
+<button onclick="showPage('contact')" style="background:linear-gradient(to right,#e75480,#d63384); color:#fff; padding:12px 24px; border-radius:25px; font-weight:bold; margin-top:30px;">Get In Touch</button>
+</div>
+</div>
+</section>
+
+<section id="contact" class="page">
+<h2 class="section-title">Contact Us</h2>
+<div class="contact-info">
+<p><strong>Email:</strong> hello@bloomandbeauty.com</p>
+<p><strong>Phone:</strong> (555) 123-4567</p>
+<p><strong>Address:</strong> 123 Flower Lane, Bloomington, FL 12345</p>
+</div>
+<form class="contact-form" onsubmit="handleContactSubmit(event)">
+<div class="form-group">
+<label for="name">Your Name</label>
+<input type="text" id="name" name="name" required>
+</div>
+<div class="form-group">
+<label for="email">Your Email</label>
+<input type="email" id="email" name="email" required>
+</div>
+<div class="form-group">
+<label for="message">Your Message</label>
+<textarea id="message" name="message" required placeholder="Tell us about your floral needs..."></textarea>
+</div>
+<button type="submit" style="background:linear-gradient(to right,#e75480,#d63384); color:#fff; padding:12px 24px; border-radius:25px; font-weight:bold; width:100%; font-size:16px;">Send Message</button>
+</form>
+</section>
+</main>
+
+<footer>
+<p>&copy; 2023 Bloom & Beauty. All rights reserved.</p>
+<p>Bringing nature's elegance to your doorstep since 2008.</p>
+</footer>
+
+<!-- Cart Modal -->
+<div id="cartModal">
+<div class="modal-content">
+<span class="modal-close" onclick="closeCart()">&times;</span>
+<h3 style="margin-bottom:20px; color:#333;">Your Cart</h3>
+<div id="cartItems"></div>
+<div class="cart-total">Total: $<span id="cartTotal">0.00</span></div>
+<button onclick="checkout()" style="margin-top:20px; background:linear-gradient(to right,#e75480,#d63384); color:white; padding:12px 24px; border-radius:8px;">Checkout</button>
+</div>
+</div>
+
+
+<script>
+// Pages Navigation
+const pages = document.querySelectorAll('.page');
+const navBtns = document.querySelectorAll('.nav-btn');
+const cartBtn = document.getElementById('cartBtn');
+
+function showPage(pageId){
+    pages.forEach(p=>p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    navBtns.forEach(b=>b.classList.remove('active'));
+    const activeBtn = document.querySelector(`.nav-btn[data-page="${pageId}"]`);
+    if(activeBtn) activeBtn.classList.add('active');
+    if(pageId === 'products'){ renderProducts(); }
+}
+navBtns.forEach(btn=>{ btn.addEventListener('click',()=> showPage(btn.getAttribute('data-page'))); });
+cartBtn.addEventListener('click', openCart);
+
+// Sample Products
+const products = [
+    {id:1, name:'Roses Bouquet', price:29.99, discount:10, img:'https://cakebee.in/cdn/shop/files/Sizew600xh600pixel-04.jpg?v=1707372025'},
+    {id:2, name:'Tulip Mix', price:19.99, discount:0, img:'https://www.royal-flowers.dp.ua/image/cache/catalog/tulips/mix%20101%20-720x720.jpg'},
+    {id:3, name:'Sunflower Bundle', price:24.99, discount:15, img:'https://images.unsplash.com/photo-1543409777-30250849aa3e'},
+    {id:4, name:'Orchid Delight', price:34.99, discount:5, img:'https://thumbs.dreamstime.com/b/orchid-flowers-blue-vanda-floral-background-blooming-orchids-168914767.jpg'},
+    {id:5, name:'Lily Elegance', price:27.99, discount:0, img:'https://florasiam.com/680-thickbox_default/lotus-elegance.jpg'},
+    {id:6, name:'Lotus', price:24.99, discount:15, img:'https://i.pinimg.com/236x/39/a7/e2/39a7e25d7492a5d55786a74c5f184808.jpg'},
+    {id:7, name:'Chrysanthemum', price:34.99, discount:5, img:'https://budsnblush.com/cdn/shop/products/CrysanthemumPlant.jpg?v=1660122735'},
+    {id:8, name:'Hibiscus', price:27.99, discount:0, img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrF-Cd_ugjwgDXIfrTNqSONXFrZyLG3PvTMA&s'},
+];
+
+// Render Products
+function renderProducts(){
+    const allProducts = document.getElementById('allProducts');
+    const featuredProducts = document.getElementById('featuredProducts');
+    allProducts.innerHTML = featuredProducts.innerHTML = '';
+    products.forEach((p,i)=>{
+        const finalPrice = p.discount ? (p.price * (1 - p.discount/100)).toFixed(2) : p.price.toFixed(2);
+        const discountTag = p.discount ? `<div class="discount-badge">-${p.discount}%</div>` : '';
+        const originalPrice = p.discount ? `<span style="text-decoration:line-through; color:#999; margin-right:5px;">$${p.price.toFixed(2)}</span>` : '';
+        const card = document.createElement('div');
+        card.classList.add('product-card');
+        card.innerHTML = `
+        ${discountTag}
+        <img src="${p.img}" alt="${p.name}">
+        <div class="content">
+        <h3>${p.name}</h3>
+
+        <p class="price">${originalPrice}$${finalPrice}</p>
+        <div class="actions">
+        <button onclick="viewDetails(${p.id})">View</button>
+        <button onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+        </div>`;
+        allProducts.appendChild(card);
+        if(i<4) featuredProducts.appendChild(card.cloneNode(true));
+    });
+}
+
+// Cart
+let cart = [];
+function addToCart(id){
+    const product = products.find(p=>p.id===id);
+    const existing = cart.find(p=>p.id===id);
+    if(existing) existing.qty++;
+    else cart.push({...product, qty:1});
+    updateCartCount();
+}
+function updateCartCount(){
+    const count = cart.reduce((sum,p)=>sum+p.qty,0);
+    document.getElementById('cartCount').innerText = count;
+}
+function openCart(){ renderCart(); document.getElementById('cartModal').style.display='flex'; }
+function closeCart(){ document.getElementById('cartModal').style.display='none'; }
+function renderCart(){
+    const cartItems = document.getElementById('cartItems');
+    cartItems.innerHTML='';
+    cart.forEach(p=>{
+        const price = p.discount ? (p.price * (1 - p.discount/100)).toFixed(2) : p.price.toFixed(2);
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `<span>${p.name} x ${p.qty}</span><span>$${(price*p.qty).toFixed(2)}</span><button onclick="removeFromCart(${p.id})">Remove</button>`;
+        cartItems.appendChild(div);
+    });
+    const total = cart.reduce((sum,p)=>{
+        const price = p.discount ? (p.price * (1 - p.discount/100)) : p.price;
+        return sum + price*p.qty;
+    },0);
+    document.getElementById('cartTotal').innerText = total.toFixed(2);
+}
+function removeFromCart(id){
+    cart = cart.filter(p=>p.id!==id);
+    updateCartCount();
+    renderCart();
+}
+function checkout(){
+    alert('Thank you for your purchase!');
+    cart=[];
+    updateCartCount();
+    renderCart();
+    closeCart();
+}
+
+// View Details placeholder
+function viewDetails(id){ alert('View details for product ID '+id); }
+
+// Contact Form
+function checkout(){
+  closeCart();
+  window.location.href = "purchase.html"; 
+}
+
+function viewDetails(id) {
+  window.location.href = `product.html?id=${id}`;
+}
+
+
+// Initial render
+renderProducts();
+
+</script>
+</body>
+</html>
